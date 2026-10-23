@@ -1,3 +1,5 @@
+import { desserts, formatPrice, gravy, sides, thanksgiving } from "@/lib/thanksgiving";
+
 export type BlogSection = {
   id: string;
   heading: string;
@@ -14,6 +16,8 @@ export type BlogPost = {
   description: string;
   intro: string;
   quickAnswer: string;
+  quickAnswerHeading?: string;
+  cta?: { title: string; copy: string; label: string; href: string };
   published: string;
   publishedLabel: string;
   readingTime: string;
@@ -25,6 +29,118 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "thanksgiving-sides-desserts-downingtown-2026",
+    category: "Thanksgiving at home",
+    title: "Talk Turkey. We’ll Handle the Sides.",
+    shortTitle: "Pass the sides. Keep the compliments.",
+    description:
+      "Make Thanksgiving 2026 a little more delicious and a lot more relaxed with Dragonfly’s chef-made sides, scratch gravy, bread puddings, and cookies. Pre-order for Downingtown pickup or delivery.",
+    intro:
+      "Every Thanksgiving table has its personalities: the gravy enthusiast, the stuffing loyalist, and the person who insists they’re full while reaching for one more spoonful of mac n’ cheese. This year, give them plenty to talk about—and give yourself a little breathing room in the kitchen.",
+    quickAnswerHeading: "More passing plates. Less peeling potatoes.",
+    quickAnswer:
+      `Our ${thanksgiving.year} Thanksgiving menu is all about the supporting cast that steals the show: chef-made sides, scratch-made gravy, and something sweet to finish. Keep your favorite holiday traditions and let Dragonfly take a few pans off your prep list. Order by ${thanksgiving.cutoffLabel} for pickup or delivery on ${thanksgiving.serviceDayLabel}.`,
+    cta: {
+      title: "Your Thanksgiving shortcut starts here.",
+      copy: `Choose your sides and desserts, select pickup or delivery, and send us your order by ${thanksgiving.cutoffLabel}. We’ll email to confirm your order and final total.`,
+      label: "Fill out your Thanksgiving order",
+      href: "/thanksgiving#order",
+    },
+    published: "2026-10-23",
+    publishedLabel: "October 23, 2026",
+    readingTime: "5 minute read",
+    hero: {
+      src: "/assets/dragonfly/photos/food/dragonfly-food-roasted-root-vegetables-catering-1017-001.webp",
+      alt: "Colorful herb-roasted root vegetables from Dragonfly Catering",
+    },
+    feature: {
+      src: "/assets/dragonfly/photos/july-2026/dragonfly-event-table-setting.webp",
+      alt: "A welcoming table set for a gathering with Dragonfly Catering",
+      position: "center 52%",
+    },
+    sections: [
+      {
+        id: "sides-steal-the-show",
+        heading: "Let’s be honest: we’re here for the sides.",
+        paragraphs: [
+          "The turkey gets the grand entrance. The sides get the second helpings. They’re the dishes everyone arranges just so on their plate, the ones that spark an annual family debate, and the real reason someone asks whether there will be leftovers.",
+          "Our Thanksgiving lineup gives the classics a little Dragonfly personality. Roasted Garlic Mashed Potatoes keep things cozy, while Goat Cheese Mashed Potatoes bring a tangy twist to the table. Brioche Stuffing, with celery, onions, garlic, and fresh herbs, is ready for the guest who believes stuffing deserves its own food group. And Smoked Gouda & Aged Cheddar Mac n’ Cheese? That’s a very good reason to leave some room on your plate.",
+        ],
+        callout: "Two kinds of mashed potatoes at one table? We support this kind of holiday diplomacy.",
+      },
+      {
+        id: "build-your-side-lineup",
+        heading: "Meet your Thanksgiving supporting cast.",
+        paragraphs: [
+          "Build a spread with a little creamy, a little colorful, and a little something nobody wants to share. Sautéed Green Beans come with garlic butter and cherry tomatoes. Roasted Brussels Sprouts get a smoky boost from bacon. Sweet Potato Mash brings cinnamon and a touch of brown sugar, while Herb-Roasted Root Vegetables gather parsnips, beets, turnips, butternut squash, and carrots into one autumn-ready dish. Creamed Spinach rounds things out with Parmesan, sweet onions, and garlic.",
+          `Here’s the full side-dish lineup. Each comes in a small size (${sides[0].options[0].detail.toLowerCase()}) for ${formatPrice(sides[0].options[0].price)} or a large (${sides[0].options[1].detail.toLowerCase()}) for ${formatPrice(sides[0].options[1].price)}. Use those serving ranges to plan each dish around your guest count and the rest of your meal.`,
+        ],
+        bullets: sides.map((item) => item.name + (item.description ? ` — ${item.description}` : "")),
+      },
+      {
+        id: "gravy-and-good-company",
+        heading: "Give the gravy boat a purpose.",
+        paragraphs: [
+          "You’ve planned the potatoes. You’ve picked the stuffing. Now give them their favorite dinner companion: Scratch-Made Gravy, rich, slow-simmered, and ready to warm. It’s the finishing touch that brings a forkful together—and saves you one more last-minute task at the stove.",
+          `Choose ${gravy.options.map((option) => `${option.label.toLowerCase()} for ${formatPrice(option.price)}`).join(", ")}. If your family treats gravy as a major holiday event, plan accordingly. You know who they are.`,
+        ],
+      },
+      {
+        id: "save-room-for-dessert",
+        heading: "The “just a little piece” part of the evening.",
+        paragraphs: [
+          "There’s always a moment when the plates are cleared, everyone settles back, and somebody asks what’s for dessert. We suggest having a very good answer.",
+          "Choose Apple Cinnamon, Vanilla Bean, or Blueberry Bread Pudding, each with crème anglaise. Apple cinnamon leans into the cozy fall mood; vanilla bean keeps things classic; blueberry offers a fruity finish. Or put a Dragonfly Cookie Platter within reach and let the conversation linger. With chocolate chip, oatmeal raisin, snickerdoodle, peanut butter chocolate chip, and cornflake marshmallow chocolate chip, the cookie negotiations may rival the potato debate.",
+        ],
+        bullets: desserts.map((item) => `${item.name} — ${formatPrice(item.options[0].price)} ${item.id === "cookie-platter" ? "for 20 cookies" : "per pound, with crème anglaise"}`),
+      },
+      {
+        id: "make-room-for-everyone",
+        heading: "A little less prep. A little more together.",
+        paragraphs: [
+          "You don’t have to hand over the whole holiday to get some help. Make Grandma’s signature dish, keep your turkey ritual, and let us fill in the rest. Or bring a side and dessert to someone else’s table and arrive with something more exciting than a bag of ice.",
+          "Everything arrives fully cooked in oven-ready foil pans, ready to reheat in your oven. Every side can also be prepared vegan on request: choose the vegan option for that dish in the order form so we know how to prepare it for your table.",
+          "That leaves a little more time for the good parts: catching up in the kitchen, setting out the favorite serving platter, and actually sitting down while the food is still warm. Food Is Love. Especially when you get to enjoy it together.",
+        ],
+      },
+      {
+        id: "order-your-thanksgiving-favorites",
+        heading: "Make your list. We’ll make the sides.",
+        paragraphs: [
+          "Ready to put a few favorites on your table? Fill out our Thanksgiving order form, choose your dishes, sizes, and quantities, and select pickup or delivery. There’s no online payment; we’ll email to confirm your order, any delivery fee, and your final total.",
+          "Then put down the potato peeler. You’ve got people to be thankful for.",
+        ],
+        bullets: [
+          `Order by ${thanksgiving.cutoffLabel}, ${thanksgiving.year}.`,
+          `Pickup: ${thanksgiving.serviceDayLabel}, ${thanksgiving.pickupWindow}, at 4325 Lincoln Highway in Downingtown.`,
+          `Delivery: ${thanksgiving.serviceDayLabel}, ${thanksgiving.deliveryWindow}. Any delivery fee will be confirmed by email.`,
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I order just a few Thanksgiving sides?",
+        answer: "Yes. Choose the sides, gravy, and desserts you want in the order form. You can fill out your own menu or bring a few dishes to someone else’s celebration.",
+      },
+      {
+        question: "Are vegan Thanksgiving sides available?",
+        answer: "Every side can be prepared vegan on request. Select the vegan option for each dish when building your order.",
+      },
+      {
+        question: "When do Thanksgiving orders close?",
+        answer: `Order by ${thanksgiving.cutoffLabel}, ${thanksgiving.year}. Pickup is ${thanksgiving.serviceDayLabel}, ${thanksgiving.pickupWindow}, and delivery is ${thanksgiving.deliveryWindow} that day.`,
+      },
+      {
+        question: "Do I pay when I fill out the form?",
+        answer: "No payment is collected online. Dragonfly will email to confirm your order, any delivery fee, and your final total.",
+      },
+    ],
+    relatedServices: [
+      { label: "Thanksgiving menu & order form", href: "/thanksgiving#order" },
+      { label: "Holiday gatherings at Dragonfly", href: "/dragonfly-event-space" },
+    ],
+  },
   {
     slug: "holiday-party-catering-chester-county",
     category: "Holiday events",

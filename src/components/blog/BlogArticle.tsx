@@ -88,9 +88,17 @@ export function BlogArticle({ post }: { post: BlogPost }) {
                 <section aria-labelledby="quick-answer" className="border-y border-plum/15 py-8 sm:py-10">
                   <p className="text-[12px] font-semibold uppercase text-sage">The short answer</p>
                   <h2 id="quick-answer" className="mt-3 font-display text-[30px] leading-[1.12] text-plum sm:text-[38px]">
-                    Start with the whole experience.
+                    {post.quickAnswerHeading ?? "Start with the whole experience."}
                   </h2>
                   <p className="mt-5 text-[18px] leading-8 text-charcoal/78">{post.quickAnswer}</p>
+                  {post.cta ? (
+                    <Link
+                      href={post.cta.href}
+                      className="mt-6 inline-flex min-h-12 items-center bg-plum px-5 py-3 text-[14px] font-semibold text-warmwhite transition-colors hover:bg-royal"
+                    >
+                      {post.cta.label} <span className="ml-2" aria-hidden>↗</span>
+                    </Link>
+                  ) : null}
                 </section>
               </Reveal>
 
@@ -182,8 +190,10 @@ export function BlogArticle({ post }: { post: BlogPost }) {
       </section>
 
       <FinalCta
-        title="Let the room, menu, and moment come together"
-        copy="Share your date, guest count, and location. Chef Matt will shape a custom proposal around the gathering you have in mind."
+        title={post.cta?.title ?? "Let the room, menu, and moment come together"}
+        copy={post.cta?.copy ?? "Share your date, guest count, and location. Chef Matt will shape a custom proposal around the gathering you have in mind."}
+        href={post.cta?.href}
+        label={post.cta?.label}
       />
     </>
   );

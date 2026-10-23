@@ -5,11 +5,15 @@ import { site } from "@/lib/site";
 type FinalCtaProps = {
   title?: string;
   copy?: string;
+  href?: string;
+  label?: string;
 };
 
 export function FinalCta({
   title = "Let's create something special",
   copy = "Tell us about your event, and Chef Matt will shape a custom proposal around it.",
+  href = "/contact",
+  label = site.primaryCta,
 }: FinalCtaProps) {
   return (
     <section className="bg-plum">
@@ -23,8 +27,8 @@ export function FinalCta({
             {copy}
           </p>
           <div className="mt-10">
-            <CtaButton href="/contact" variant="gold" location="final-cta">
-              {site.primaryCta}
+            <CtaButton href={href} variant="gold" location="final-cta">
+              {label}
             </CtaButton>
           </div>
         </Reveal>
