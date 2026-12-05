@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { blogPosts } from "@/lib/blog";
+import { holidayDinner } from "@/lib/holiday-dinner";
 
 const paths = [
   "",
@@ -21,6 +22,7 @@ const paths = [
   "/about",
   "/community",
   "/thanksgiving",
+  holidayDinner.path,
   "/gift-cards",
   "/contact",
   "/privacy",

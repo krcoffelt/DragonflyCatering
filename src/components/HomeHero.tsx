@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { heroSlides, site } from "@/lib/site";
+import { holidayDinner } from "@/lib/holiday-dinner";
 import { PrimaryButton, TrustBadge } from "./verde/VerdePrimitives";
 
-export function HomeHero() {
+export function HomeHero({ showHolidayDinner }: { showHolidayDinner: boolean }) {
   const hero = heroSlides[0];
 
   return (
@@ -41,8 +42,13 @@ export function HomeHero() {
             <p className="font-display text-[28px] leading-[1.02] text-warmwhite sm:col-start-1 sm:row-start-1 sm:text-[34px] lg:text-[42px]">
               Custom menus for weddings, private dinners, and memorable gatherings.
             </p>
-            <div className="sm:col-start-2 sm:row-start-2 sm:justify-self-end">
-              <PrimaryButton href="/contact" location="home-hero" tone="light">
+            <div className="flex flex-wrap items-center gap-3 sm:col-start-2 sm:row-start-2 sm:justify-end">
+              {showHolidayDinner && (
+                <PrimaryButton href={holidayDinner.path} location="home-hero" tone="light">
+                  Order Holiday Dinner
+                </PrimaryButton>
+              )}
+              <PrimaryButton href="/contact" location="home-hero" tone={showHolidayDinner ? "outline-light" : "light"}>
                 {site.primaryCta}
               </PrimaryButton>
             </div>

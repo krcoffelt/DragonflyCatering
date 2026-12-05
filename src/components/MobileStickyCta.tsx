@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { analyticsDataAttributes } from "@/lib/analytics";
 import { site } from "@/lib/site";
+import { holidayDinner } from "@/lib/holiday-dinner";
 
 /** A compact mobile CTA that appears on upward scroll and clears reading/CTA zones. */
 export function MobileStickyCta() {
@@ -37,7 +38,7 @@ export function MobileStickyCta() {
     };
   }, [pathname]);
 
-  if (pathname === "/contact" || pathname === "/thanksgiving") return null;
+  if (pathname === "/contact" || pathname === "/thanksgiving" || pathname === holidayDinner.path) return null;
 
   const shown = visible && !blocked;
 

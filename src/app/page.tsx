@@ -15,6 +15,9 @@ import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { assets, alt, homepageGalleryPhotos } from "@/lib/site";
 import { googleReviewsUrl, homepageReviews } from "@/lib/reviews";
+import { holidayOrderingHasClosed } from "@/lib/holiday-dinner";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = buildMetadata({
   title:
@@ -109,7 +112,7 @@ export default function HomePage() {
         ]}
       />
 
-      <HomeHero />
+      <HomeHero showHolidayDinner={!holidayOrderingHasClosed()} />
 
       <TrustSignal />
 

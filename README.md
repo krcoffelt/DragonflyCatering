@@ -47,6 +47,13 @@ confirm the form is detected, and configure submission notifications under
 **Project configuration → Notifications** to send inquiries to
 `dragonflycatering727@gmail.com`.
 
+The December 23 dinner uses the `holiday-dinner-order` form. Configure its
+email notification for `dragonflycatering727@gmail.com` in **Forms → Submission
+notifications**. Once the notification is active, set `HOLIDAY_ORDERS_ENABLED`
+to `true` for production Builds and Functions and redeploy. The page offers
+phone ordering until online ordering is enabled and closes the form when the
+pickup window begins at noon Eastern on December 23.
+
 ## Before launch
 
 See `QA-NOTES.md` for the current punch list: Netlify production activation,

@@ -7,10 +7,11 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { assets, site } from "@/lib/site";
 import { analyticsDataAttributes } from "@/lib/analytics";
+import { holidayDinner } from "@/lib/holiday-dinner";
 import { NavPill, PrimaryButton } from "./verde/VerdePrimitives";
 
 const navLinks: { label: string; href: string; accent?: boolean; desktopClassName?: string }[] = [
-  { label: "Thanksgiving", href: "/thanksgiving", accent: true },
+  { label: "Holiday Dinner", href: holidayDinner.path, accent: true },
   { label: "Services", href: "/services" },
   { label: "Menus", href: "/sample-menus" },
   { label: "Gallery", href: "/gallery" },
