@@ -15,6 +15,15 @@ type DinnerItem = Omit<HolidayDinnerItem, "quantity"> & { id: number; quantity: 
 const firstItem: DinnerItem = { id: 1, quantity: "2", soup: "bacon", entree: "beef" };
 const inputClass = "mt-2 min-h-12 w-full rounded border border-plum/25 bg-warmwhite px-3 py-2 text-base text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal";
 const headingClass = "font-display text-3xl leading-tight text-plum";
+const choiceClass = "flex min-h-12 cursor-pointer items-start gap-2 rounded border border-plum/20 bg-warmwhite px-3 py-2.5 text-sm leading-5 text-plum transition-colors hover:border-royal/60 has-checked:border-royal has-checked:bg-[#f6eff8]";
+const soups = {
+  bacon: "Potato leek with crispy bacon",
+  vegetarian: "Vegetarian potato leek with fried leeks",
+} satisfies Record<HolidayDinnerItem["soup"], string>;
+const entrees = {
+  beef: "Braised short rib Wellington",
+  portobello: "Vegan, gluten-free portobello Wellington",
+} satisfies Record<HolidayDinnerItem["entree"], string>;
 
 export function HolidayDinnerOrderForm() {
   const [items, setItems] = useState([firstItem]);
@@ -96,14 +105,14 @@ export function HolidayDinnerOrderForm() {
         <legend className="sr-only">Holiday dinner order details</legend>
         <div className="min-w-0">
           <h3 className={headingClass}>Dinner selections</h3>
-          <p className="mt-2 leading-7 text-charcoal/80">Everyone on a dinner item gets the same soup and entrée. Add another item for a different combination.</p>
-          <div className="mt-6 divide-y divide-plum/15 border-y border-plum/15">
+          <p className="mt-2 leading-7 text-charcoal/80">Everyone in a group gets the same soup and Wellington. Add a group for each different combination.</p>
+          <div className="mt-5 space-y-4">
             {items.map((item, index) => (
-              <fieldset key={item.id} aria-labelledby={`dinner-item-${item.id}`} className="min-w-0 py-5">
-                <div className="flex min-h-10 items-center justify-between gap-3">
-                  <h4 id={`dinner-item-${item.id}`} className="text-sm font-semibold text-plum">Dinner item {index + 1}</h4>
+              <fieldset key={item.id} aria-labelledby={`dinner-item-${item.id}`} className="min-w-0 border border-plum/15 bg-warmwhite p-4 sm:p-5">
+                <div className="flex min-h-9 items-center justify-between gap-3">
+                  <h4 id={`dinner-item-${item.id}`} className="font-display text-xl text-plum">Dinner group {index + 1}</h4>
                   {items.length > 1 && (
-                    <button type="button" onClick={() => removeItem(item.id)} aria-label={`Remove dinner item ${index + 1}`} className="min-h-11 px-2 text-sm font-semibold text-royal underline underline-offset-4">
+                    <button type="button" onClick={() => removeItem(item.id)} aria-label={`Remove dinner group ${index + 1}`} className="min-h-11 px-2 text-sm font-semibold text-royal underline underline-offset-4">
                       Remove
                     </button>
                   )}
@@ -113,39 +122,49 @@ export function HolidayDinnerOrderForm() {
                 </label>
                 <input id={`dinner-quantity-${item.id}`} type="number" inputMode="numeric" min="1" step="1" required value={item.quantity}
                   onChange={(event) => updateItem(item.id, { quantity: event.target.value })} className={`${inputClass} max-w-32`} />
-                <div className="mt-4 grid gap-4 md:grid-cols-2">
-                  <label className="block min-w-0 text-sm font-medium text-plum">
-                    Soup choice
-                    <select value={item.soup} onChange={(event) => updateItem(item.id, { soup: event.target.value as DinnerItem["soup"] })} className={inputClass}>
-                      <option value="bacon">Potato leek with crispy bacon</option>
-                      <option value="vegetarian">Vegetarian potato leek with fried leeks</option>
-                    </select>
-                  </label>
-                  <label className="block min-w-0 text-sm font-medium text-plum">
-                    Entrée choice
-                    <select value={item.entree} onChange={(event) => updateItem(item.id, { entree: event.target.value as DinnerItem["entree"] })} className={inputClass}>
-                      <option value="beef">Braised short rib Wellington</option>
-                      <option value="portobello">Vegan, gluten-free portobello Wellington</option>
-                    </select>
-                  </label>
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  <fieldset className="min-w-0">
+                    <legend className="text-sm font-semibold text-plum">Soup</legend>
+                    <div className="mt-2 grid gap-2">
+                      {(["bacon", "vegetarian"] as const).map((soup) => (
+                        <label key={soup} className={choiceClass}>
+                          <input type="radio" name={`soup-${item.id}`} checked={item.soup === soup}
+                            onChange={() => updateItem(item.id, { soup })} className="mt-0.5 shrink-0 accent-royal" />
+                          {soups[soup]}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                  <fieldset className="min-w-0">
+                    <legend className="text-sm font-semibold text-plum">Wellington</legend>
+                    <div className="mt-2 grid gap-2">
+                      {(["beef", "portobello"] as const).map((entree) => (
+                        <label key={entree} className={choiceClass}>
+                          <input type="radio" name={`entree-${item.id}`} checked={item.entree === entree}
+                            onChange={() => updateItem(item.id, { entree })} className="mt-0.5 shrink-0 accent-royal" />
+                          {entrees[entree]}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
                 </div>
               </fieldset>
             ))}
           </div>
           <button id="add-dinner" type="button" onClick={addItem} className="mt-4 min-h-12 border border-plum px-4 py-2 text-sm font-semibold text-plum transition-colors hover:bg-plum hover:text-warmwhite">
-            <span aria-hidden="true">+ </span>Add another dinner item
+            <span aria-hidden="true">+ </span>Add another dinner group
           </button>
 
           <fieldset className="mt-10">
             <legend className={headingClass}>Pickup or delivery</legend>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <label className="flex min-h-12 items-start gap-3 border border-plum/25 bg-warmwhite p-4 text-plum">
+              <label className={`${choiceClass} p-4`}>
                 <input type="radio" className="mt-1 accent-plum" name="fulfillment" value="pickup" checked={fulfillment === "pickup"} onChange={() => setFulfillment("pickup")} />
-                <span><strong className="block font-semibold">Pickup</strong><span className="text-sm">{holidayDinner.pickupWindow}</span></span>
+                <span><strong className="mb-1 block font-semibold">Pickup</strong>{holidayDinner.pickupWindow} in Downingtown</span>
               </label>
-              <label className="flex min-h-12 items-start gap-3 border border-plum/25 bg-warmwhite p-4 text-plum">
+              <label className={`${choiceClass} p-4`}>
                 <input type="radio" className="mt-1 accent-plum" name="fulfillment" value="delivery" checked={fulfillment === "delivery"} onChange={() => setFulfillment("delivery")} />
-                <span><strong className="block font-semibold">Delivery</strong><span className="text-sm">{holidayDinner.deliveryWindow}</span></span>
+                <span><strong className="mb-1 block font-semibold">Delivery</strong>{holidayDinner.deliveryWindow} · {formatHolidayPrice(holidayDinner.deliveryFee)} base fee</span>
               </label>
             </div>
             <div hidden={fulfillment !== "delivery"} className="mt-4">
@@ -173,6 +192,14 @@ export function HolidayDinnerOrderForm() {
 
         <aside aria-label="Order summary" className="border-t-2 border-gold bg-warmwhite p-6 sm:p-7 lg:sticky lg:top-28">
           <h3 className={headingClass}>Order summary</h3>
+          <ul className="mt-3 divide-y divide-plum/15 border-b border-plum/15">
+            {items.map(({ id, quantity, soup, entree }, index) => (
+              <li key={id} className="py-3 text-sm leading-5 text-plum">
+                <p className="font-semibold">Dinner group {index + 1}{Number(quantity) > 0 ? ` · ${quantity} ${quantity === "1" ? "person" : "people"}` : ""}</p>
+                <p className="mt-1 text-charcoal/80">{soups[soup]}<br />{entrees[entree]}</p>
+              </li>
+            ))}
+          </ul>
           <dl className="mt-5 space-y-3 text-sm text-charcoal" aria-live="polite">
             <div className="flex items-baseline justify-between gap-3">
               <dt>Dinners{validQuantities ? ` (${headcount} × ${formatHolidayPrice(holidayDinner.pricePerPerson)})` : ""}</dt>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeHero } from "@/components/HomeHero";
+import { HolidayDinnerPopup } from "@/components/HolidayDinnerPopup";
 import { TrustSignal } from "@/components/TrustSignal";
 import { Reveal } from "@/components/Reveal";
 import { AboutBand } from "@/components/verde/AboutBand";
@@ -103,6 +104,8 @@ const eventCards = [
 ];
 
 export default function HomePage() {
+  const showHolidayDinner = !holidayOrderingHasClosed();
+
   return (
     <>
       <JsonLd
@@ -112,7 +115,8 @@ export default function HomePage() {
         ]}
       />
 
-      <HomeHero showHolidayDinner={!holidayOrderingHasClosed()} />
+      <HomeHero showHolidayDinner={showHolidayDinner} />
+      {showHolidayDinner && <HolidayDinnerPopup />}
 
       <TrustSignal />
 

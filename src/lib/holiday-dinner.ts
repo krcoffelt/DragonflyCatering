@@ -1,7 +1,10 @@
 export const holidayDinner = {
   path: "/holiday-dinner",
   formName: "holiday-dinner-order",
-  serviceDay: "Wednesday, December 23, 2026",
+  date: "2026-12-23",
+  shortDate: "Wednesday, December 23",
+  photo: "/assets/dragonfly/photos/july-2026/dragonfly-private-dinner-table.webp",
+  photoAlt: "A Dragonfly Catering dinner table set for guests",
   pickupWindow: "Noon to 2 PM",
   deliveryWindow: "Noon to 6 PM",
   closesAt: new Date("2026-12-23T12:00:00-05:00"),
