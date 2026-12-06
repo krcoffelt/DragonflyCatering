@@ -5,7 +5,7 @@ import { assets, alt } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title:
-    "Wedding Catering in Chester County | Dragonfly Catering",
+    "Wedding, Rehearsal Dinner & Shower Catering | Chester County",
   description:
     "Personal wedding catering, rehearsal dinners, bridal showers, and post-wedding brunches in Chester County and the Main Line, with custom menus.",
   path: "/wedding-catering-rehearsal-dinners-showers",

@@ -9,9 +9,9 @@ const socialEventsReview = getClientReview("valerie-dixon");
 
 export const metadata: Metadata = buildMetadata({
   title:
-    "Social Event Catering | Dragonfly Catering",
+    "Party Catering for Birthdays & Celebrations | Chester County, PA",
   description:
-    "Catering for birthdays, anniversaries, celebrations of life, engagement parties, holiday events, and family gatherings across Chester County.",
+    "Party catering for birthdays, anniversaries, graduations, engagement parties, celebrations of life, and family gatherings in Chester County and the Main Line.",
   path: "/social-events",
 });
 

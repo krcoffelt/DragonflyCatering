@@ -27,10 +27,10 @@ const services = [
     image: { src: assets.mattAppetizerBoard, alt: alt.mattAppetizerBoard },
   },
   {
-    title: "Buffets & Stations",
-    copy: "Abundant displays, grazing-style service, and staffed stations.",
-    href: "/custom-catering",
-    ctaLabel: "Buffets & Stations",
+    title: "Grazing Tables & Stations",
+    copy: "Abundant grazing displays, charcuterie, and staffed stations.",
+    href: "/grazing-tables",
+    ctaLabel: "Grazing Tables & Stations",
     image: {
       src: assets.foodRoastedVegetables,
       alt: alt.foodRoastedVegetables,
@@ -54,6 +54,23 @@ const services = [
     image: {
       src: assets.heroPastaPrep,
       alt: alt.heroPastaPrep,
+    },
+  },
+  {
+    title: "Office Lunches",
+    copy: "Drop-off and staffed lunches for meetings and recurring team meals.",
+    href: "/office-lunch-catering",
+    ctaLabel: "Office Lunches",
+    image: { src: assets.julyChefSaladPlatter, alt: alt.julyChefSaladPlatter },
+  },
+  {
+    title: "Graduation Parties",
+    copy: "Buffets and BBQ built for open houses and staggered arrivals.",
+    href: "/graduation-party-catering",
+    ctaLabel: "Graduation Parties",
+    image: {
+      src: assets.galleryGuestsServingGrazingBuffet,
+      alt: alt.galleryGuestsServingGrazingBuffet,
     },
   },
   {

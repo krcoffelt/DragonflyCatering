@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   assets,
+  footerLocalLinks,
   footerNav,
   getFullAddress,
   getMapEmbedUrl,
@@ -156,6 +157,31 @@ export function Footer() {
             </a>
           </div>
         </div>
+
+        <nav
+          aria-label="Local catering"
+          className="mt-16 grid gap-8 border-t border-warmwhite/10 pt-12 sm:grid-cols-2"
+        >
+          {footerLocalLinks.map((group) => (
+            <div key={group.heading}>
+              <p className="text-[14px] font-semibold uppercase text-gold">
+                {group.heading}
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-[15px] text-warmwhite/75 transition-colors hover:text-gold"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
 
         <div className="mt-16 flex flex-col items-center border-t border-warmwhite/10 pt-12">
           <Image

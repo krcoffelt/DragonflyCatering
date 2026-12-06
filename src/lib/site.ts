@@ -628,6 +628,30 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
   },
 ];
 
+/** Local search links shown in a footer row on every page. */
+export const footerLocalLinks: { heading: string; links: NavLink[] }[] = [
+  {
+    heading: "Catering near you",
+    links: [
+      { label: "Downingtown", href: "/" },
+      { label: "West Chester", href: "/service-areas/west-chester-catering" },
+      { label: "Exton", href: "/service-areas/exton-catering" },
+      { label: "Phoenixville", href: "/service-areas/phoenixville-catering" },
+      { label: "Malvern & the Main Line", href: "/service-areas/main-line-catering" },
+    ],
+  },
+  {
+    heading: "Popular occasions",
+    links: [
+      { label: "Office Lunches", href: "/office-lunch-catering" },
+      { label: "Graduation Parties", href: "/graduation-party-catering" },
+      { label: "Baby & Bridal Showers", href: "/shower-catering" },
+      { label: "Grazing Tables", href: "/grazing-tables" },
+      { label: "Celebrations of Life", href: "/celebration-of-life-catering" },
+    ],
+  },
+];
+
 export type Venue = {
   name: string;
   location: string;

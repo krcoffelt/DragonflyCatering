@@ -21,7 +21,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = buildMetadata({
   title:
-    "Catering in Downingtown & Chester County, PA | Dragonfly Catering",
+    "Chester County Caterer in Downingtown, PA | Dragonfly Catering",
   description:
     "Chef-led custom catering, private chef dinners, bartending, and an intimate event space in Downingtown, PA, serving Chester County and the Main Line.",
   path: "/",

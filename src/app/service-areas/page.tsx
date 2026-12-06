@@ -12,9 +12,9 @@ import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { assets, alt } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Catering Service Areas | Dragonfly Catering",
+  title: "Catering Service Areas: Chester County & Main Line | Dragonfly",
   description:
-    "Dragonfly Catering serves Downingtown, Chester County, the Main Line, and select nearby Pennsylvania communities with custom catering and chef-led hospitality.",
+    "Dragonfly Catering serves Downingtown, West Chester, Exton, Phoenixville, Malvern, and the Main Line with custom catering and chef-led hospitality.",
   path: "/service-areas",
 });
 
@@ -22,7 +22,7 @@ const faqs = [
   {
     question: "Where does Dragonfly Catering travel?",
     answer:
-      "Dragonfly regularly serves Downingtown, Chester County, the Main Line, and select nearby Pennsylvania communities. Share your venue or address in the proposal form and we will confirm availability for your date.",
+      "Dragonfly regularly serves Downingtown, Exton, West Chester, Chester Springs, Phoenixville, Coatesville, Kennett Square, Malvern, and Main Line towns like Paoli, Berwyn, Wayne, and Bryn Mawr. Share your venue or address in the proposal form and we will confirm availability for your date.",
   },
   {
     question: "Can Dragonfly cater at a venue that is not on the preferred list?",
@@ -50,6 +50,33 @@ const regions = [
     cta: "Explore Dragonfly Catering",
     image: assets.julyChefBuffetService,
     alt: alt.julyChefBuffetService,
+  },
+  {
+    eyebrow: "County seat",
+    title: "West Chester",
+    copy: "Graduation parties, borough dinner parties, office lunches, showers, and celebrations of life, a short drive from our Downingtown kitchen.",
+    href: "/service-areas/west-chester-catering",
+    cta: "Explore West Chester Catering",
+    image: assets.galleryCateredBuffetGuests,
+    alt: alt.galleryCateredBuffetGuests,
+  },
+  {
+    eyebrow: "Right down the road",
+    title: "Exton & Lionville",
+    copy: "Office lunches for the Route 100 and Route 30 business corridor, plus showers, graduations, and private dinners at home or at nearby venues.",
+    href: "/service-areas/exton-catering",
+    cta: "Explore Exton Catering",
+    image: assets.galleryPassedAppetizers,
+    alt: alt.galleryPassedAppetizers,
+  },
+  {
+    eyebrow: "Northern Chester County",
+    title: "Phoenixville",
+    copy: "Seasonal, scratch-made menus for showers, rehearsal dinners, workshops, and private chef dinners across Phoenixville and Kimberton.",
+    href: "/service-areas/phoenixville-catering",
+    cta: "Explore Phoenixville Catering",
+    image: assets.galleryGrazingTable,
+    alt: alt.galleryGrazingTable,
   },
   {
     eyebrow: "Regional service",
@@ -81,6 +108,9 @@ const services = [
   { label: "Private Chef Experiences", href: "/private-chef-experiences" },
   { label: "Social Events", href: "/social-events" },
   { label: "Event Bartending", href: "/event-bartending" },
+  { label: "Office Lunches", href: "/office-lunch-catering" },
+  { label: "Graduation Parties", href: "/graduation-party-catering" },
+  { label: "Baby & Bridal Showers", href: "/shower-catering" },
 ];
 
 export default function ServiceAreasPage() {

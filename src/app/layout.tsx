@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default:
-      "Dragonfly Catering | Catering in Chester County, PA",
+      "Dragonfly Catering | Chester County Caterer in Downingtown, PA",
     template: "%s | Dragonfly Catering",
   },
   description:
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Dragonfly Catering | Catering in Chester County, PA",
+      "Dragonfly Catering | Chester County Caterer in Downingtown, PA",
     description:
       "Chef-led custom catering, private chef experiences, event bartending, and an intimate event space in Downingtown, PA, serving Chester County and the Main Line.",
     url: site.url,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "Dragonfly Catering | Catering in Chester County, PA",
+      "Dragonfly Catering | Chester County Caterer in Downingtown, PA",
     description:
       "Chef-led custom catering, private chef experiences, event bartending, and an intimate event space in Downingtown, PA, serving Chester County and the Main Line.",
     images: [

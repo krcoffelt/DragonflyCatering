@@ -19,9 +19,9 @@ import { getClientReview } from "@/lib/reviews";
 import { assets, alt, venues } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Main Line Catering | Dragonfly Catering",
+  title: "Main Line Catering: Malvern, Paoli, Wayne & Bryn Mawr",
   description:
-    "Chef-led Main Line catering for weddings, showers, corporate events, private dinners, and celebrations, with custom menus and polished service.",
+    "Chef-led Main Line catering in Malvern, Paoli, Berwyn, Wayne, Bryn Mawr, and nearby towns for weddings, showers, corporate events, and private dinners.",
   path: "/service-areas/main-line-catering",
 });
 
@@ -30,6 +30,11 @@ const faqs = [
     question: "What kinds of Main Line events does Dragonfly cater?",
     answer:
       "Dragonfly caters weddings, showers, rehearsal dinners, corporate gatherings, milestone celebrations, private chef dinners, holiday events, and other custom gatherings throughout the Main Line.",
+  },
+  {
+    question: "Which Main Line towns does Dragonfly serve?",
+    answer:
+      "Dragonfly regularly plans events in Malvern, Paoli, Berwyn, Devon, Wayne, Radnor, Villanova, Bryn Mawr, and Haverford, along with nearby Chester County towns. If your event is farther down the Main Line, share the location and we will confirm travel and staffing in your proposal.",
   },
   {
     question: "Can Dragonfly cater in a private Main Line home?",
@@ -105,7 +110,8 @@ export default function MainLineCateringPage() {
             description:
               "Custom catering, private chef experiences, and event bartending for gatherings along the Main Line in Pennsylvania.",
             path: "/service-areas/main-line-catering",
-            areaServed: "Main Line, Pennsylvania",
+            areaServed:
+              "Malvern, Paoli, Berwyn, Devon, Wayne, Radnor, Villanova, Bryn Mawr, and the Main Line, Pennsylvania",
           }),
           faqSchema(faqs),
         ]}
@@ -114,7 +120,7 @@ export default function MainLineCateringPage() {
       <PageHero
         eyebrow="Main Line catering"
         title="Main Line catering, made personal"
-        lead="Custom seasonal menus, chef-led hospitality, and polished service for gatherings in private homes, offices, and venues along the Main Line."
+        lead="Custom seasonal menus, chef-led hospitality, and polished service for gatherings in private homes, offices, and venues from Malvern and Paoli to Wayne and Bryn Mawr."
         image={{
           src: assets.galleryPrivateDiningTableService,
           alt: alt.galleryPrivateDiningTableService,
@@ -139,6 +145,11 @@ export default function MainLineCateringPage() {
                 for a different kind of preparation. Dragonfly builds the menu,
                 staffing, rentals, timing, setup, and breakdown around the room
                 you have chosen.
+              </p>
+              <p className="mt-4 text-[16px] leading-7 text-charcoal/72">
+                Dragonfly cooks from its Downingtown kitchen and travels the
+                Route 30 corridor to homes, offices, and venues in Malvern,
+                Paoli, Berwyn, Devon, Wayne, Villanova, and Bryn Mawr.
               </p>
               <p className="mt-4 text-[16px] leading-7 text-charcoal/72">
                 Chef Matt stays close to every detail, so the experience feels

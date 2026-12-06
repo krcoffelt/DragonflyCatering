@@ -5,6 +5,23 @@ const chefId = `${site.url}/about#chef-matthew-stone`;
 const topChefCoverageUrl =
   "https://www.inquirer.com/food/michael-klein/top-chef-quickfire-philadelphia-restaurants-wings-20200122.html";
 
+/** Towns Dragonfly regularly serves, used in sitewide areaServed markup. */
+export const serviceTowns = [
+  "Downingtown",
+  "Exton",
+  "West Chester",
+  "Chester Springs",
+  "Lionville",
+  "Malvern",
+  "Phoenixville",
+  "Coatesville",
+  "Kennett Square",
+  "Paoli",
+  "Berwyn",
+  "Wayne",
+  "Bryn Mawr",
+];
+
 /** LocalBusiness / Caterer schema for sitewide use. */
 export function catererSchema() {
   return {
@@ -30,9 +47,12 @@ export function catererSchema() {
       addressCountry: "US",
     },
     areaServed: [
-      { "@type": "Place", name: "Downingtown PA" },
-      { "@type": "Place", name: "Chester County PA" },
-      { "@type": "Place", name: "Main Line PA" },
+      { "@type": "AdministrativeArea", name: "Chester County, PA" },
+      { "@type": "Place", name: "Main Line, PA" },
+      ...serviceTowns.map((town) => ({
+        "@type": "City",
+        name: `${town}, PA`,
+      })),
     ],
     servesCuisine: ["American", "Seasonal", "International", "Fusion"],
     founder: { "@id": chefId },
